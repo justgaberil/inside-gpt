@@ -2,7 +2,7 @@
 
 *How I looked inside GPT-2, and what I saw there*
 
-*[Русская версия](inside-gpt.ru.md)*
+*[Русская версия](inside-gpt.ru.md) · [Wersja polska](inside-gpt.pl.md)*
 
 I have spent more than fifteen years working with electronics and teaching hardware to think. The job taught me one simple belief. If a device does something, there is a place inside where it happens. A register, a buffer, a line of code. You can connect to it, look, and understand.
 

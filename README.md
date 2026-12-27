@@ -2,27 +2,24 @@
 
 What happens inside GPT-2 when it reads three words, **"I like dogs"**. Told in pictures, with real numbers from the real model.
 
-![X rises through the cake](img/en/1-journey.gif)
+<p align="center">
+  <img src="img/cake.png" width="420" alt="GPT-2 small drawn as a cake of its parameters">
+</p>
 
-The matrix `X` (one thin bar per token) rides up through 12 layers of constants. Yellow is the first token, white are the others, and coral is the next token that the model predicts.
+<p align="center"><em>GPT-2 small, 124 million numbers drawn as a cake</em></p>
 
 ## Read the story
 
 How I looked inside GPT-2, and what I saw there. No maths needed.
 
 - [English](inside-gpt.en.md)
+- [Polski](inside-gpt.pl.md)
 - [Русский](inside-gpt.ru.md)
-
-## Inside one layer
-
-This is how the matrix changes its shape in Attention (blue) and in MLP (green).
-
-![Inside one layer](img/en/9-inside-a-layer.gif)
 
 ## What is in the repository
 
 - `src/gpt2.py` runs GPT-2 small in plain numpy, with no neural network libraries
-- `img/` holds the pictures in English and Russian (`gpt2-as-cake.png` was drawn by hand in draw.io)
+- `img/` holds the pictures in English, Polish and Russian (the two cakes were drawn by hand in draw.io)
 
 ## Try the model yourself
 
