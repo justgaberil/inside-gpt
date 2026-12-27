@@ -1,0 +1,4 @@
+# Downloaded, not ours: see README.md
+model/
+.venv/
+__pycache__/
