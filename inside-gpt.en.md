@@ -171,10 +171,19 @@ for (int layer = 0; layer < 12; layer++)
 }
 
 // At the top
-last   = layernorm(X)[n - 1];                 // only the last row
-logits = last * transpose(E);                 // 50,257 scores
-next   = pick(softmax(logits));               // and here is the comma
+last = layernorm(X)[n - 1];                   // only the last row
+
+for (int t = 0; t < 50257; t++)
+{
+    logits[t] = dot(last, E[t]);              // how well it matches token t
+}
+
+next = pick(softmax(logits));                 // and here is the comma
 ```
+
+The whole comparison with the vocabulary hides in `dot`. It multiplies the 768 numbers of one array by the 768 numbers of the other, pair by pair, and adds up the results. A firmware engineer will recognise the MAC operation that digital filters are built on. The better the two arrays match, the bigger the sum. And so on 50,257 times, once for every token in the vocabulary. In the blue room, words compared their questions with what the others said about themselves in exactly the same way.
+
+There are no percentages yet, only scores. The comma has -93.3, the full stop -93.4. It is `softmax` that turns them into probabilities. It takes the exponential of every score, which makes all the numbers positive. Then it divides each one by their total, so that together they make 100%. That is how a difference of one tenth became the difference between 20.1% and 18.2%.
 
 ## What I took away
 
