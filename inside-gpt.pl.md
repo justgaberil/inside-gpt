@@ -126,6 +126,8 @@ Potem wszystko, co chciały powiedzieć świecące neurony, ściska się z powro
 
 Rozmowa, namysł. I tak dwanaście razy.
 
+Animacje pokazują, co dzieje się z macierzami, ale ukrywają szczegóły i matematykę. Skąd bierze się każda liczba i co się przez co mnoży, można prześledzić krok po kroku na [slajdach, które przygotowaliśmy](https://justgaberil.github.io/inside-gpt/slides/?lang=pl). Są tam te same trzy słowa, wzory i trochę kodu. Można je przewijać także na telefonie.
+
 ## Na samej górze
 
 ![Jak ostatni wiersz staje się słowem](img/pl/7-output.png)

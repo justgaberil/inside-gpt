@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inside GPT-2: slides</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #1a1a2e;
+         font: 15px/1.3 system-ui, sans-serif; overflow: hidden; }
+  header, footer { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                   padding: 6px max(14px, env(safe-area-inset-left)); }
+  footer { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  a { color: #0b62c4; text-decoration: none; padding: 8px 4px; }
+  a:hover { text-decoration: underline; }
+  nav { display: flex; gap: 8px; }
+  nav a[aria-current] { color: #1a1a2e; font-weight: 700; }
+  main { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden;
+         scroll-snap-type: x mandatory; scrollbar-width: none; }
+  main::-webkit-scrollbar { display: none; }
+  main:focus-visible { outline: 2px solid #0b62c4; outline-offset: -2px; }
+  section { flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 4px; }
+  picture { display: contents; }
+  img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  .turn { display: none; color: #666; }
+  @media (max-aspect-ratio: 3/4) { .turn { display: block; } }
+  /* a phone on its side: a card fills the width and scrolls down */
+  @media (max-height: 500px) and (min-aspect-ratio: 3/4) {
+    .card { justify-content: flex-start; overflow-y: auto; }
+    .card img { flex: none; width: min(100%, 760px); max-height: none; }
+  }
+  button { font: inherit; font-size: 22px; line-height: 1; width: 52px; height: 44px; border: 1px solid #c9d3df;
+           border-radius: 10px; background: #f5f9fe; color: #1a1a2e; cursor: pointer; }
+  button:disabled { opacity: .3; cursor: default; }
+  #count { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header><a id="story"></a><nav id="langs"></nav></header>
+<main id="deck" tabindex="0"></main>
+<footer><button id="prev">←</button><span id="count" aria-live="polite"></span><button id="next">→</button></footer>
+<script>
+// One page for all languages: ?lang=ru|en|pl, and #5 opens the fifth slide.
+const FILES = ["1.png", "2a.png", "2b.png", "2c.png", "3.png", "4.png", "5.png", "6.png", "7.png", "8a.png", "8b.png", "9.png",
+               "10-all-heads.gif", "11-output.gif", "12-mlp.gif"];
+const TEXT = {
+  en: { title: "Inside GPT-2: slides", story: "← The story", slide: "Slide", turn: "Turn your phone to see it larger", prev: "Previous slide", next: "Next slide" },
+  pl: { title: "Wnętrze GPT-2: slajdy", story: "← Opowieść", slide: "Slajd", turn: "Obróć telefon, żeby zobaczyć większy obraz", prev: "Poprzedni slajd", next: "Następny slajd" },
+  ru: { title: "Внутри GPT-2: карточки", story: "← История", slide: "Карточка", turn: "Поверни телефон, будет крупнее", prev: "Предыдущая карточка", next: "Следующая карточка" },
+};
+const $ = id => document.getElementById(id);
+const asked = new URLSearchParams(location.search).get("lang") || (navigator.language || "en").slice(0, 2);
+const lang = TEXT[asked] ? asked : "en", t = TEXT[lang], deck = $("deck");
+let now = Math.min(FILES.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
+
+document.documentElement.lang = lang;
+document.title = t.title;
+$("story").textContent = t.story;
+$("story").href = `https://github.com/justgaberil/inside-gpt/blob/main/inside-gpt.${lang}.md`;
+$("prev").setAttribute("aria-label", t.prev);
+$("next").setAttribute("aria-label", t.next);
+
+FILES.forEach((file, i) => {
+  const section = document.createElement("section"), picture = document.createElement("picture"), img = document.createElement("img");
+  const gif = file.endsWith(".gif");
+  section.className = gif ? "" : "card";
+  if (!gif) {                                    // an upright phone gets the tall version of the slide
+    const tall = document.createElement("source");
+    tall.media = "(max-aspect-ratio: 3/4)";
+    tall.srcset = `${lang}/phone/${file}`;
+    picture.append(tall);
+  }
+  img.loading = Math.abs(i - now) < 2 ? "eager" : "lazy";
+  img.alt = `${t.slide} ${i + 1}`;
+  img.src = `${lang}/${file}`;
+  picture.append(img);
+  section.append(picture);
+  if (gif) {
+    const hint = document.createElement("p");
+    hint.className = "turn";
+    hint.textContent = t.turn;
+    section.append(hint);
+  }
+  deck.append(section);
+});
+
+function show() {
+  $("count").textContent = `${now + 1} / ${FILES.length}`;
+  $("prev").disabled = now === 0;
+  $("next").disabled = now === FILES.length - 1;
+  history.replaceState(null, "", `?lang=${lang}#${now + 1}`);
+  $("langs").replaceChildren(...Object.keys(TEXT).map(l => {
+    const a = document.createElement("a");
+    a.textContent = l.toUpperCase();
+    a.href = `?lang=${l}#${now + 1}`;
+    if (l === lang) a.setAttribute("aria-current", "true");
+    return a;
+  }));
+}
+const go = (i, smooth = true) => deck.scrollTo({ left: Math.min(FILES.length - 1, Math.max(0, i)) * deck.clientWidth, behavior: smooth ? "smooth" : "instant" });
+
+deck.addEventListener("scroll", () => {
+  const i = Math.round(deck.scrollLeft / deck.clientWidth);
+  if (i === now || resizing) return;
+  now = i;
+  show();
+  const img = deck.children[i].querySelector("img");
+  if (FILES[i].endsWith(".gif") && img.complete) img.src = img.src;      // play the animation from its start
+});
+let resizing = 0;
+addEventListener("resize", () => {               // turning the phone keeps the same slide
+  clearTimeout(resizing);
+  go(now, false);
+  resizing = setTimeout(() => { go(now, false); resizing = 0; }, 200);
+});
+addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1, false));
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); }
+});
+$("prev").onclick = () => go(now - 1);
+$("next").onclick = () => go(now + 1);
+show();
+go(now, false);
+</script>
+</body>
+</html>

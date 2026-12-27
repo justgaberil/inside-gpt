@@ -126,6 +126,8 @@ Then everything the lit neurons wanted to say is squeezed back into 768 numbers 
 
 Talk, then think. Twelve times over.
 
+The animations show what happens to the matrices, but they hide the details and the maths. Where each number comes from and what gets multiplied by what, you can work out step by step with the [slides we made](https://justgaberil.github.io/inside-gpt/slides/?lang=en). They use the same three words, with formulas and a little code, and you can swipe through them on your phone.
+
 ## At the top
 
 ![How the last row becomes a word](img/en/7-output.png)
