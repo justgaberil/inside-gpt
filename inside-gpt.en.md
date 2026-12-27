@@ -32,7 +32,7 @@ I opened draw.io and started drawing the model the way an engineer would want to
 
 ![The cake of GPT-2 parameters](img/gpt2-as-cake.png)
 
-At the bottom is a thick grey base, the model's vocabulary. On top of it are twelve layers of the same shape, each with a blue part and a green part. Together they hold 124 million numbers, all found by training.
+At the bottom is a thick grey base, the model's vocabulary. Above it is an almost empty layer, where only a small lavender piece is filled. That is the position table, and it tells the model the order of the words. Higher up are twelve layers of the same shape, each with a blue part and a green part. Together they hold 124 million numbers, all found by training.
 
 This is where my profession helped. I looked at the cake and saw **ROM**. Constants, written once. The model can compose a poem or solve a problem, and not one number in the cake will change.
 
@@ -49,6 +49,12 @@ Forty lines of code and a cake made of numbers. There is nothing else inside.
 The first step turned out to be almost funny, it was so familiar. Each word gets a number, and the model uses that number to read a row from a table. An ordinary array with an ordinary index.
 
 ![How text becomes a matrix](img/en/3-input.png)
+
+The lavender piece, though, I missed at first. A friend who was reading this story pointed it out to me. It is the table `P`, and it answers a single question. Where does the word stand?
+
+Words don't know that on their own. We checked it on the real weights. Without `P`, "dogs" comes out of the first layer exactly the same after "I like" as after "like I". So the row of a word gets the row of its place added to it. The first word gets `P[0]`, the second gets `P[1]`, and so on. The same "dogs" at the start and at the end of a phrase enters the cake with different numbers.
+
+This table has only 1024 rows. Any firmware engineer will recognise the size of a buffer. This is the **context window** everyone talks about, and in GPT-2 both the question and the answer have to fit into it. Row `P[1024]` simply does not exist, and reading it would mean running past the end of the array. Many newer models do without such a table and compute the position on the fly.
 
 Now every word has its own row of 768 numbers. Three words, three rows. The matrix they form is called `X`, and it is the hero of our story.
 
@@ -183,4 +189,4 @@ If you can see this cake now too, then we did it.
 
 *Would you like to try it yourself? The whole model is in [src/gpt2.py](src/gpt2.py), and you can give it three words of your own. The [README](README.md) explains how to run it.*
 
-*All the numbers here come from the real GPT-2 small, except for the small table under the cake, where the vectors are just examples. The rooms, the cards and the city at night are ours, made up so that the numbers are easier to see.*
+*All the numbers here come from the real GPT-2 small. The rooms, the cards and the city at night are ours, made up so that the numbers are easier to see.*
