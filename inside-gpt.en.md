@@ -141,8 +141,11 @@ I never asked it about cats. That sentence wasn't in any line of our code. It ro
 And if you're like me and code is easier to read, here is the whole trip in something close to C.
 
 ```c
-// Words become numbers
-X = E[ids] + P[0..n];                         // n x 768
+// Words become numbers, X is n x 768
+for (int i = 0; i < n; i++)
+{
+    X[i] = E[ids[i]] + P[i];                  // what the word is + where it stands
+}                                             // E[40] + P[0], E[588] + P[1], E[6844] + P[2]
 
 for (int layer = 0; layer < 12; layer++)
 {
