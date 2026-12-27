@@ -16,10 +16,19 @@ How I looked inside GPT-2, and what I saw there. No maths needed.
 - [Polski](inside-gpt.pl.md)
 - [Русский](inside-gpt.ru.md)
 
+## Slides (work in progress)
+
+The slides go with the story and take a closer look at the two hardest parts of the model, **Attention** and the **MLP**. They follow the numbers of the first layer step by step, with formulas and short pieces of C code. More slides are coming, and these may still change.
+
+- English: [slides](slides/en), [for phones](slides/en/phone)
+- Polski: [slajdy](slides/pl), [na telefon](slides/pl/phone)
+- Русский: [слайды](slides/ru), [для телефона](slides/ru/phone)
+
 ## What is in the repository
 
 - `src/gpt2.py` runs GPT-2 small in plain numpy, with no neural network libraries
 - `img/` holds the pictures in English, Polish and Russian (the two cakes were drawn by hand in draw.io)
+- `slides/` holds the slides on Attention and the MLP, still in progress
 
 ## Try the model yourself
 
