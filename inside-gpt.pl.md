@@ -80,21 +80,25 @@ Teraz zatrzymajmy windę i wejdźmy do środka jednego piętra. To właśnie tut
 
 Dlatego zrobiliśmy tak, żeby macierze się ruszały.
 
-![Co dzieje się wewnątrz warstwy](img/pl/9-inside-a-layer.gif)
+![Co dzieje się w Attention](img/pl/9-inside-attention.gif)
 
 Kiedy pierwszy raz zobaczyłem tę animację, zrozumiałem, że na żadnym kursie nikt mi czegoś takiego nie pokazał.
 
-Niebieska część nazywa się Attention. Wyobraź sobie pokój, w którym spotkały się nasze trzy słowa. Każde trzyma w ręku trzy karteczki. Na pierwszej jest napisane, czego szuka. Na drugiej, po czym można rozpoznać je samo. Na trzeciej to, czym jest gotowe się podzielić.
+Niebieska część nazywa się Attention. Wyobraź sobie pokój, w którym spotkały się nasze trzy słowa. Każde trzyma w ręku trzy karteczki. Na pierwszej jest napisane, czego szuka. Na drugiej, po czym można rozpoznać je samo. Na trzeciej to, czym jest gotowe się podzielić. W animacji to niebieskie, liliowe i różowe klocki.
 
-Każde słowo porównuje swoje pytanie z tym, co inni napisali o sobie. Im lepiej pasuje, tym uważniej słucha. W animacji zdarza się w tej chwili mały cud. Dwa długie klocki spotykają się rogiem, ich długość 768 liczb znika, a na jej miejscu zostaje malutka tabelka 3 × 3. Zapisane jest w niej tylko jedno, kto na kogo patrzy.
+Ale rozmowa nie jest tu jedna. Niebieskie płyty są pocięte na dwanaście pasków i na każdym piętrze toczy się naraz dwanaście rozmów. Nazywają się głowami. Każda głowa czyta słowa w całości, wszystkie 768 liczb, ale karteczki ma własne, małe, po 64 liczby.
+
+Dalej wszystkie dwanaście robią to samo. Każde słowo porównuje swoje pytanie z tym, co inni napisali o sobie. Im lepiej pasuje, tym uważniej słucha. W animacji zdarza się w tej chwili mały cud. Niebieski kawałek opada na liliowy, ich 64 liczby znikają i zostaje malutka tabelka 3 × 3. Zapisane jest w niej tylko jedno, kto na kogo patrzy. Takich tabelek jest dwanaście i każda jest inna.
+
+Przyjrzyjmy się z bliska jednej głowie.
 
 ![Attention krok po kroku](img/pl/4-attention.gif)
 
-Oto prawdziwe liczby dla słowa "dogs" w jednej z głów pierwszej warstwy. 53% uwagi oddało "I", 22% poszło do "like", a 26% zostawiło sobie. W takich proporcjach "dogs" zbiera informacje. Po tym spotkaniu jego wiersz wie już trochę o tym, kto tu lubi psy.
+Oto prawdziwe liczby dla słowa "dogs" w pierwszej głowie pierwszej warstwy. 53% uwagi oddało "I", 22% poszło do "like", a 26% zostawiło sobie. W takich proporcjach "dogs" zbiera informacje z różowych karteczek. Po tym spotkaniu jego wiersz wie już trochę o tym, kto tu lubi psy.
 
 W tym pokoju obowiązuje jedna surowa zasada. Wolno oglądać się za siebie, nie wolno zaglądać w przyszłość. Słowo "like" jeszcze nie wie, że będzie mowa o psach.
 
-A takich rozmów na każdym piętrze toczy się naraz dwanaście. Nazywają się głowami i każda ma swój charakter.
+A charakter każda głowa ma swój. Oto cztery z nich, z różnych pięter.
 
 ![Cztery różne głowy](img/pl/5-heads.png)
 
@@ -102,9 +106,13 @@ Jedna słucha wszystkich po trochu. Druga zajmuje się tylko sobą. Trzecia zaws
 
 Tych nawyków nikt nie zaprogramował. Pojawiły się same, kiedy model uczył się zgadywać następne słowo.
 
+Kiedy rozmowy się kończą, każde słowo ma w ręku dwanaście krótkich odpowiedzi, po 64 liczby od każdej głowy. W animacji unoszą się jedna nad drugą, każda rośnie do pełnych 768 liczb i cała wieża spada w jeden klocek. Liczby z tych samych miejsc po prostu się dodają. Z dwunastu głosów powstaje jedna poprawka, która kładzie się na `X`.
+
 ## Zielony pokój, w którym myśli się w samotności
 
 Po rozmowie każde słowo idzie pomyśleć. To zielona część, MLP. Tutaj słowa nawzajem się nie widzą.
+
+![Co dzieje się w MLP](img/pl/10-inside-mlp.gif)
 
 Klocki wydłużają się czterokrotnie i każdy wiersz zamienia się w 3072 neurony. Kiedyś wyobrażałem sobie neuron jako kulkę z drucikami. W rzeczywistości to jedna liczba. Pyta „czy jest tu to, czego szukam?” i albo się zapala, albo milczy.
 
@@ -112,7 +120,7 @@ Programiście wystarczy jedno słowo. Neuron to mały `if`.
 
 ![Neurony słowa dogs](img/pl/6-mlp.png)
 
-Po lewej neurony słowa "dogs" przed przełącznikiem, po prawej za nim. Prawie wszystko zgasło, zostało 21%. W animacji warstwy to miejsce przypomina miasto nocą. Niskie, ciemne kwartały, a wśród nich kilka zielonych wież, w których ktoś jeszcze nie śpi. Dla innego słowa zapaliłyby się inne okna.
+Po lewej neurony słowa "dogs" przed przełącznikiem, po prawej za nim. Prawie wszystko zgasło, zostało 21%. W animacji to miejsce przypomina miasto nocą. Niskie, ciemne kwartały, a wśród nich kilka zielonych wież, w których ktoś jeszcze nie śpi. Dla innego słowa zapaliłyby się inne okna.
 
 Potem wszystko, co chciały powiedzieć świecące neurony, ściska się z powrotem do 768 liczb i dodaje do `X`. Właśnie dodaje. Żaden pokój nie wymazuje tego, co zapisano wcześniej, tylko dopisuje coś od siebie. Dla mnie wygląda to jak wspólna magistrala, na której wiszą dwa urządzenia. Każde odczytało, policzyło i dodało swoją poprawkę.
 

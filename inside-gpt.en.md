@@ -80,21 +80,25 @@ Now let's stop the elevator and step into a single floor. This is where I used t
 
 So we made the matrices move.
 
-![What happens inside a layer](img/en/9-inside-a-layer.gif)
+![What happens inside Attention](img/en/9-inside-attention.gif)
 
 When I first saw this animation, I realised that no course had ever shown me anything like it.
 
-The blue part is called Attention. Imagine a room where our three words have met. Each of them holds three cards. The first says what it is looking for. The second says how others can recognise it. The third holds what it is ready to share.
+The blue part is called Attention. Imagine a room where our three words have met. Each of them holds three cards. The first says what it is looking for. The second says how others can recognise it. The third holds what it is ready to share. In the animation these are the blue, lilac and pink bars.
 
-Each word compares its question with what the others say about themselves. The better the match, the more closely it listens. At this point a small miracle happens in the animation. Two long bars meet at a corner, their length of 768 numbers disappears, and a tiny 3 × 3 table is left in its place. It records just one thing, who is looking at whom.
+But there is more than one conversation here. The blue slabs are cut into twelve strips, and on every floor twelve conversations run at once. They are called heads. Each head reads the words in full, all 768 numbers, but it has its own small cards, 64 numbers each.
+
+From here on, all twelve do the same thing. Each word compares its question with what the others say about themselves. The better the match, the more closely it listens. At this point a small miracle happens in the animation. A blue piece comes down onto a lilac one, their 64 numbers disappear, and a tiny 3 × 3 table is left. It records just one thing, who is looking at whom. There are twelve of these tables, and no two are the same.
+
+Let's take a closer look at one head.
 
 ![Attention, step by step](img/en/4-attention.gif)
 
-Here are the real numbers for "dogs" in one of the heads of the first layer. It gave 53% of its attention to "I", 22% went to "like", and it kept 26% for itself. Those are the proportions in which "dogs" collects information. After this meeting, its row already knows a little about who it is that likes dogs.
+Here are the real numbers for "dogs" in the first head of the first layer. It gave 53% of its attention to "I", 22% went to "like", and it kept 26% for itself. Those are the proportions in which "dogs" collects information from the pink cards. After this meeting, its row already knows a little about who it is that likes dogs.
 
 The room has one strict rule. You may look back, but you may not look ahead. The word "like" doesn't know yet that this is going to be about dogs.
 
-And on every floor, twelve of these conversations run at once. They are called heads, and each has its own character.
+And each head has its own character. Here are four of them, from different floors.
 
 ![Four different heads](img/en/5-heads.png)
 
@@ -102,9 +106,13 @@ One listens to everybody a little. Another cares only about itself. The third al
 
 Nobody programmed these habits. They appeared on their own while the model was learning to guess the next word.
 
+When the conversations are over, each word is left holding twelve short answers, 64 numbers from every head. In the animation they rise one above another, each grows to the full 768 numbers, and the whole tower falls into a single bar. Numbers in the same place are simply added up. Twelve voices become one correction, and it lands on top of `X`.
+
 ## The green room, where they think alone
 
 After the conversation, each word goes off to think. This is the green part, the MLP. Here the words can't see each other.
+
+![What happens inside the MLP](img/en/10-inside-mlp.gif)
 
 The bars stretch to four times their length, and each row becomes 3072 neurons. I used to picture a neuron as a little ball with wires. It is really just one number. It asks "is the thing I'm looking for here?" and either lights up or stays quiet.
 
@@ -112,7 +120,7 @@ For a programmer, one word is enough. A neuron is a tiny `if`.
 
 ![The neurons of the word dogs](img/en/6-mlp.png)
 
-On the left are the neurons of "dogs" before the switch, on the right after it. Almost everything has gone dark, and 21% are still on. In the layer animation this moment looks like a city at night. Low, dark blocks, and among them a few green towers where somebody is still awake. A different word would light up different windows.
+On the left are the neurons of "dogs" before the switch, on the right after it. Almost everything has gone dark, and 21% are still on. In the animation this moment looks like a city at night. Low, dark blocks, and among them a few green towers where somebody is still awake. A different word would light up different windows.
 
 Then everything the lit neurons wanted to say is squeezed back into 768 numbers and added to `X`. Added is the important word. No room erases what was written before, it only writes something more. To me it looks like a shared bus with two devices on it. Each one reads, computes, and adds its own correction.
 
