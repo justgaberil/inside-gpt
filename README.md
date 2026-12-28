@@ -3,7 +3,7 @@
 What happens inside GPT-2 when it reads three words, **"I like dogs"**. Told in pictures, with real numbers from the real model.
 
 <p align="center">
-  <img src="img/cake.png" width="420" alt="GPT-2 small drawn as a cake of its parameters">
+  <img src="img/model-as-cake.png" width="420" alt="GPT-2 small drawn as a cake of its parameters">
 </p>
 
 <p align="center"><em>GPT-2 small, 124 million numbers drawn as a cake</em></p>
