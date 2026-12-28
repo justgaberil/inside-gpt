@@ -80,20 +80,10 @@ You should see this:
 GPT-2 small, 124,439,808 parameters
 Your text is 3 tokens: I (40)  like (588)  dogs (6844)
 
-step   model adds            it also considered
-   1   ,             20.1%    . 18.2%   ," 9.3%   and 7.8%   ." 4.5%
-   2   but           17.1%    I 12.9%   and 10.9%   so 5.0%   too 4.1%
-   3   I             32.0%    they 11.2%   we 3.9%   not 2.9%   it 2.9%
-   4   don           20.5%    'm 13.4%   like 8.3%   also 6.3%   think 4.3%
-   5   't            99.9%    ' 0.0%   ↵ 0.0%   � 0.0%   ` 0.0%
-   6   like          38.3%    think 14.7%   want 9.0%   know 4.5%   really 3.1%
-   7   cats          19.6%    dogs 12.2%   to 4.0%   people 3.4%   them 2.9%
-   8   .             30.6%    ," 23.7%   ." 17.0%   , 7.7%   or 1.7%
-
 Result: I like dogs, but I don't like cats.
 ```
 
-Each row is one trip through the cake. On the left is the token the model added to the text, on the right are the ones it also considered. Read the "model adds" column from top to bottom and you get the sentence.
+The model adds one token at a time, and every token is one trip through the whole cake. In your terminal the result is green.
 
 **3. Play with it**
 
@@ -132,6 +122,7 @@ You'll get a different text every time. Here are some that made us smile. The la
 A few hints:
 
 - Temperature 0 means no dice at all, 0.7 to 0.9 is lively, and above 1 gets wild.
+- Curious what else the model wanted to say? Add `--details` at the end of any command, and you will see how sure it was of each token and which ones it also considered.
 - The start of a story works better than a request. This small model from 2019 doesn't follow instructions, it only continues your text.
 - It makes things up and doesn't know what is true. It learned from web pages, so now and then it can also be rude.
 - Keep it to simple English. Our tokenizer is a simplified one, and rare words may be split differently than in the original GPT-2.

@@ -1,12 +1,12 @@
 """GPT-2 small, the whole forward pass in plain numpy.
 
-Usage:  python src/gpt2.py <model folder> [text] [new tokens] [temperature] [seed]
+Usage:  python src/gpt2.py <model folder> [text] [new tokens] [temperature] [seed] [--details]
 
     python src/gpt2.py model "I like dogs"                      8 steps, always the most likely token
     python src/gpt2.py model "I like dogs" 8 0.8                the same, but the token is drawn at random
     python src/gpt2.py model "My cat looked at me and" 100 0.8  a longer text
+    python src/gpt2.py model "I like dogs" --details            a table: the chance of every token and its rivals
 
-Up to 20 new tokens are shown as a table of choices, more are printed as text.
 Temperature 0 = no randomness, 0.8 = lively, above 1 = wild. A random run prints
 its seed, add it to the command to get the same text again. The model reads at
 most 1024 tokens in total, that is the size of its position table.
@@ -17,6 +17,7 @@ Shapes in comments: n = number of tokens.
 """
 import codecs
 import json
+import os
 import struct
 import sys
 from pathlib import Path
@@ -135,7 +136,15 @@ def choose(logits, temperature):
     return int(np.random.choice(best, p=softmax(logits[best].astype(np.float64) / temperature)))
 
 
-def main(folder, text="I like dogs", count=8, temperature=0, seed=None):
+def green(on):
+    """Switch the terminal to green or back. Does nothing when the output goes to a file."""
+    if sys.stdout.isatty() and "NO_COLOR" not in os.environ:
+        if on and os.name == "nt":
+            os.system("")  # lets older Windows consoles understand colour codes
+        print("\033[32m" if on else "\033[0m", end="", flush=True)
+
+
+def main(folder, text="I like dogs", count=8, temperature=0, seed=None, details=False):
     count, temperature = int(count), float(temperature)
     seed = int(seed) if seed else int(np.random.randint(1, 10000))
     np.random.seed(seed)
@@ -148,33 +157,42 @@ def main(folder, text="I like dogs", count=8, temperature=0, seed=None):
         print(f"Temperature {temperature}, seed {seed}")
     print()
 
-    table = count <= 20
     utf8 = codecs.getincrementaldecoder("utf-8")("replace")  # one letter can take several tokens
     result = text
-    if table:
+    if details:
         print(f"{'step':>4}   {'model adds':<20}  it also considered")
     else:
+        print("Result: ", end="")
+        green(True)
         print(text, end="", flush=True)
-    for step in range(1, min(count, len(w["wpe.weight"]) - len(ids)) + 1):
-        logits = forward(ids, w)[0][-1]
-        probs = softmax(logits)
-        new = choose(logits, temperature)
-        if names[new] == "<|endoftext|>":  # the model says the text is finished
-            break
-        ids.append(new)
-        piece = utf8.decode(raw(new, names))
-        result += piece
-        if table:
-            others = [i for i in np.argsort(-probs)[:5] if i != new][:4]
-            print(f"{step:>4}   {label(new, names):<12} {probs[new]:>6.1%}   ",
-                  "   ".join(f"{label(i, names)} {probs[i]:.1%}" for i in others))
-        else:
-            print(piece, end="", flush=True)
-    print(f"\nResult: {result}" if table else "")
+    try:
+        for step in range(1, min(count, len(w["wpe.weight"]) - len(ids)) + 1):
+            logits = forward(ids, w)[0][-1]
+            probs = softmax(logits)
+            new = choose(logits, temperature)
+            if names[new] == "<|endoftext|>":  # the model says the text is finished
+                break
+            ids.append(new)
+            piece = utf8.decode(raw(new, names))
+            result += piece
+            if details:
+                others = [i for i in np.argsort(-probs)[:5] if i != new][:4]
+                print(f"{step:>4}   {label(new, names):<12} {probs[new]:>6.1%}   ",
+                      "   ".join(f"{label(i, names)} {probs[i]:.1%}" for i in others))
+            else:
+                print(piece, end="", flush=True)
+        if details:
+            print("\nResult: ", end="")
+            green(True)
+            print(result, end="")
+    finally:
+        green(False)  # also after Ctrl+C
+        print()
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); sys.stderr.reconfigure(encoding="utf-8")
-    if not 2 <= len(sys.argv) <= 6:
+    args = [a for a in sys.argv[1:] if a != "--details"]
+    if not 1 <= len(args) <= 5:
         sys.exit(__doc__)
-    main(*sys.argv[1:])
+    main(*args, details="--details" in sys.argv)
