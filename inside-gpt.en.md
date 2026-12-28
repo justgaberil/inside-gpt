@@ -120,7 +120,7 @@ For a programmer, one word is enough. A neuron is a tiny `if`.
 
 ![The neurons of the word dogs](img/en/6-mlp.png)
 
-On the left are the neurons of "dogs" before the switch, on the right after it. Almost everything has gone dark, and 21% are still on. In the animation this moment looks like a city at night. Low, dark blocks, and among them a few green towers where somebody is still awake. A different word would light up different windows.
+On the left are the neurons of "dogs" before the switch, on the right after it. Almost everything has gone dark, and 21% are still on. In the animation this moment looks like a city at night. Low, sleeping blocks, and among them a few green towers where somebody is still awake. A different word would light up different windows.
 
 Then everything the lit neurons wanted to say is squeezed back into 768 numbers and added to `X`. Added is the important word. No room erases what was written before, it only writes something more. To me it looks like a shared bus with two devices on it. Each one reads, computes, and adds its own correction.
 
@@ -197,15 +197,19 @@ There are no percentages yet, only scores. The comma has -93.3, the full stop -9
 
 ## What I took away
 
-We drew for a long time, and we were picky. I asked for the rows to be four times thinner, then admitted that was too much, and we went back to half. We moved `X` around until the edge of the bar stood exactly above the edge of the tile. The new row first appeared on the wrong side. The last thing to change was the colour of the next token, which went from purple to coral.
+The main thing I came to understand is not the numbers, and not even the formulas or the code. It is the limits of imagination.
 
-From the outside this looks like fussing over beauty. But each of these questions forced us to understand something. How long should the bar be? Exactly one block, because both are 768. On which side does the new row go? At the end, because it continues the text. You can't draw something carefully if you don't understand it.
+You can't look into a space of 768 dimensions. You can't picture it, and you can't draw it. Our eyes are used to three, physics taught us four, while vectors and tensors live where there are hundreds and thousands. You can learn a formula by heart, you can take it on trust, but you can't see it. So we tried to translate it into a language that people understand long before they learn to read. The language of colour, shape and movement. That is how vectors became bars and matrices became slabs, and the slabs stacked up into layers and floors. A bar stretches, and that is a matrix giving it a new, longer side. A side of 64 numbers vanishes, and all that is left is a small table of who is looking at whom. Colour became a memory of what the numbers have been through. A weight matrix gives up its paint, the bars soak it up from the slab like a sponge and carry it away. Where there are no weights, there is nowhere for new paint to come from. It can only be mixed, added up or put out. And our whole bar, the matrix `X`, leaves the blue room a little bluer and the green room a little greener, and beneath those layers you can still see where "I" was. Nothing is erased. Everything is written on top.
 
-Now, when I write a prompt for some model, I see the cake. I see my words settle as bars on the grey base and ride upwards, talking to each other on every floor. I understand why each word in a prompt matters. It will end up in that same room, and the others will look at it.
+Of course, we made the colours up. There is no blue in the numbers themselves, and no pink. But people made up formulas too, and for the same reason, to make out the invisible. Maybe that is what understanding is, finding a space where a thing can finally be seen.
 
-There is less magic now, and more wonder. Inside there are only multiplications, additions and one simple switch. And that is enough to hear "I like dogs" and think of cats.
+And there is one more thing I now know for certain. You can't draw with care what you don't understand. So while we were searching for the shape and the colour of the maths, little by little it was becoming mine.
 
-If you can see this cake now too, then we did it.
+Now, when I write a prompt for some model, I see this cake. I see my words turn into vectors, gather into a matrix, settle as bars on the grey base and ride upwards, blending on every floor by the logic that mathematics has laid down. I understand why every word in a prompt matters, and the order of the words, and even the mood I'm in when I ask or answer. All of it will end up in that same room, the others will look at it, and any connection may grow stronger or lead to something new.
+
+There is less magic now, and more wonder. Inside there is only mathematics. Multiplications, additions, one simple switch and a few filters. And that is enough to hear "I like dogs" and think of cats. Or to be asked about the meaning of life, and to answer.
+
+And if you can see this cake now too, then we did it.
 
 ---
 

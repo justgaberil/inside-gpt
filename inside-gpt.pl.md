@@ -120,7 +120,7 @@ Programiście wystarczy jedno słowo. Neuron to mały `if`.
 
 ![Neurony słowa dogs](img/pl/6-mlp.png)
 
-Po lewej neurony słowa "dogs" przed przełącznikiem, po prawej za nim. Prawie wszystko zgasło, zostało 21%. W animacji to miejsce przypomina miasto nocą. Niskie, ciemne kwartały, a wśród nich kilka zielonych wież, w których ktoś jeszcze nie śpi. Dla innego słowa zapaliłyby się inne okna.
+Po lewej neurony słowa "dogs" przed przełącznikiem, po prawej za nim. Prawie wszystko zgasło, zostało 21%. W animacji to miejsce przypomina miasto nocą. Niskie, uśpione kwartały, a wśród nich kilka zielonych wież, w których ktoś jeszcze nie śpi. Dla innego słowa zapaliłyby się inne okna.
 
 Potem wszystko, co chciały powiedzieć świecące neurony, ściska się z powrotem do 768 liczb i dodaje do `X`. Właśnie dodaje. Żaden pokój nie wymazuje tego, co zapisano wcześniej, tylko dopisuje coś od siebie. Dla mnie wygląda to jak wspólna magistrala, na której wiszą dwa urządzenia. Każde odczytało, policzyło i dodało swoją poprawkę.
 
@@ -197,15 +197,19 @@ Procentów jeszcze tu nie ma, są tylko oceny. Przecinek ma -93,3, kropka -93,4.
 
 ## Co z tego wyniosłem
 
-Rysowaliśmy długo i drobiazgowo. Prosiłem, żeby wiersze były cztery razy cieńsze, potem przyznawałem, że to za dużo, i wracaliśmy do połowy. Przesuwaliśmy `X`, aż krawędź klocka stanęła dokładnie nad krawędzią płytki. Nowy wiersz na początku stawał nie z tej strony. Na końcu zmienił kolor następny token, z fioletowego zrobił się koralowy.
+Najważniejsze, co zrozumiałem, to nie liczby, a nawet nie wzory czy kod. To granice wyobraźni.
 
-Z boku wygląda to jak dłubanie przy ładnych obrazkach. Ale każde takie pytanie zmuszało do zrozumienia czegoś. Jak długi ma być klocek? Dokładnie na jeden blok, bo jedno i drugie to 768. Z której strony staje nowy wiersz? Na końcu, bo to dalszy ciąg tekstu. Nie da się starannie narysować czegoś, czego się nie rozumie.
+W przestrzeń o 768 wymiarach nie da się zajrzeć, nie można jej sobie wyobrazić ani narysować. Oko przywykło do trzech, fizyka nauczyła nas czterech, a wektory i tensory żyją tam, gdzie są ich setki i tysiące. Wzoru można się nauczyć, można mu zaufać, ale zobaczyć się go nie da. Spróbowaliśmy więc przełożyć go na język, który człowiek rozumie, zanim jeszcze nauczy się czytać. Na język koloru, kształtu i ruchu. Tak wektory stały się klockami, macierze płytami, a płyty ułożyły się w warstwy i piętra. Klocek się wydłuża, a to macierz dała mu nowy, dłuższy bok. Bok o długości 64 liczb znika i zostaje tylko tabelka, kto na kogo patrzy. Kolor stał się pamięcią o tym, przez co przeszły liczby. Macierz wag oddaje swoją farbę, klocki wchłaniają ją z płyty jak gąbka i zabierają ze sobą. Tam, gdzie nie ma wag, nowa farba nie ma skąd się wziąć. Można ją tylko wymieszać, dodać albo zgasić. A cały nasz klocek, macierz `X`, wychodzi z niebieskiego pokoju odrobinę bardziej niebieski, z zielonego odrobinę bardziej zielony, i pod tymi warstwami wciąż widać, gdzie było "I". Nic nie zostało wymazane, wszystko zostało dopisane.
 
-Teraz, kiedy piszę zapytanie do jakiegoś modelu, widzę tort. Widzę, jak moje słowa układają się klockami na szarej podstawie i jadą w górę, rozmawiając ze sobą na każdym piętrze. Rozumiem, dlaczego ważne jest każde słowo w zapytaniu. Trafi do tego samego pokoju i inne będą na nie patrzeć.
+Oczywiście kolory wymyśliliśmy sami. W samych liczbach nie ma ani błękitu, ani różu. Ale przecież wzory też wymyślili ludzie, i też po to, żeby dostrzec niewidzialne. Może zrozumieć coś to właśnie znaleźć przestrzeń, w której staje się to widoczne.
 
-Magii jest mniej, a zachwytu więcej. W środku są tylko mnożenia, dodawania i jeden prosty przełącznik. I to wystarczy, żeby po "I like dogs" przypomnieć sobie o kotach.
+I jeszcze jedno wiem teraz na pewno. Nie da się starannie narysować czegoś, czego się nie rozumie. Dlatego kiedy szukaliśmy kształtu i koloru dla matematyki, ona po trochu stawała się moja.
 
-Jeśli teraz i ty widzisz ten tort, to znaczy, że nam się udało.
+Teraz, kiedy piszę zapytanie do jakiegoś modelu, widzę ten tort. Widzę, jak moje słowa zamieniają się w wektory, zbierają się w macierz, układają się klockami na szarej podstawie i jadą w górę, mieszając się na każdym piętrze według logiki, którą wyznaczyła matematyka. Rozumiem, dlaczego w zapytaniu ważne jest każde słowo, kolejność słów, a nawet mój nastrój, kiedy pytam albo odpowiadam. Wszystko to trafi do tego samego pokoju, inne słowa będą na to patrzeć i każda więź może się wzmocnić albo doprowadzić do czegoś nowego.
+
+Magii jest mniej, a zachwytu więcej. W środku jest tylko matematyka. Mnożenia, dodawania, jeden prosty przełącznik i kilka filtrów. I to wystarczy, żeby po "I like dogs" przypomnieć sobie o kotach. Albo żeby na pytanie o sens życia znaleźć odpowiedź.
+
+A jeśli teraz i ty widzisz ten tort, to znaczy, że nam się udało.
 
 ---
 
