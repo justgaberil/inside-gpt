@@ -20,7 +20,7 @@ How I looked inside GPT-2, and what I saw there. No maths needed.
 
 A cake with 124 million numbers in it really wants to be 3D, and it really wants to move. With the tools we have today, the best way to show it is a video. So we tried to make one :)
 
-**Inside GPT-2, version 2** (6 minutes, music and captions, no voice yet)
+**Inside GPT-2, version 2** (6 minutes, music and captions)
 
 - [English](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v02-en.mp4)
 - [Polski](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v02-pl.mp4)
@@ -31,6 +31,8 @@ It is the same "I like dogs", from the keyboard to the next word, and the number
 New in version 2: livelier music. Sound is still the hardest part for me, harder than matrix maths, but I'm catching up :)
 
 Music by Kevin MacLeod ([incompetech.com](https://incompetech.com)): "Beauty Flow", "Killing Time" and "Super Power Cool Dude", licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The tracks are shortened, faded and mixed with the sounds of the film.
+
+I'm also experimenting with a voice. Here is the [Russian version with narration](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v02-ru-voice.mp4). The voice is obviously weak, but what I value in it is that a tiny model ([Silero](https://github.com/snakers4/silero-models), MIT) generated it locally, right on my own computer :)
 
 ## Slides (work in progress)
 
