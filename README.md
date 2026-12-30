@@ -16,6 +16,20 @@ How I looked inside GPT-2, and what I saw there. No maths needed.
 - [Polski](inside-gpt.pl.md)
 - [Русский](inside-gpt.ru.md)
 
+## Watch the film (work in progress)
+
+A cake with 124 million numbers in it really wants to be 3D, and it really wants to move. With the tools we have today, the best way to show it is a video. So we tried to make one, and here is the very first version :)
+
+**Inside GPT-2, version 1** (6 minutes, music and captions, no voice yet)
+
+- [English](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v01-en.mp4)
+- [Polski](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v01-pl.mp4)
+- [Русский](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v01-ru.mp4)
+
+It is the same "I like dogs", from the keyboard to the next word, and the numbers on the screen come from a real run of the model. There was no video editor and no 3D program: the picture, the music and even the key clicks are made by Python code.
+
+And I'm sorry if the sound is not great yet. For me it is the hardest part so far, harder than matrix maths. But I promise to catch up :)
+
 ## Slides (work in progress)
 
 The slides go with the story and take a closer look at the two hardest parts of the model, **Attention** and the **MLP**. They follow the numbers of the first layer step by step, with formulas and short pieces of C code. More slides are coming, and these may still change.
@@ -31,6 +45,7 @@ Swipe through them on a phone, or use the arrow keys on a computer:
 - `src/gpt2.py` runs GPT-2 small in plain numpy, with no neural network libraries
 - `img/` holds the pictures in English, Polish and Russian (the two cakes were drawn by hand in draw.io)
 - `slides/` holds the slides on Attention and the MLP, still in progress, and the page that shows them
+- `visualization/video/` holds the film in English, Polish and Russian
 
 ## Try the model yourself
 
@@ -130,7 +145,7 @@ A few hints:
 
 ## Licence
 
-The code in `src/` is ours and is under the [MIT licence](LICENSE). The texts and pictures are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt), so you can share and adapt them as long as you credit `justgaberil` and link to this repository.
+The code in `src/` is ours and is under the [MIT licence](LICENSE). The texts, pictures and the film are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt), so you can share and adapt them as long as you credit `justgaberil` and link to this repository.
 
 ---
 
