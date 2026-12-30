@@ -18,17 +18,19 @@ How I looked inside GPT-2, and what I saw there. No maths needed.
 
 ## Watch the film (work in progress)
 
-A cake with 124 million numbers in it really wants to be 3D, and it really wants to move. With the tools we have today, the best way to show it is a video. So we tried to make one, and here is the very first version :)
+A cake with 124 million numbers in it really wants to be 3D, and it really wants to move. With the tools we have today, the best way to show it is a video. So we tried to make one :)
 
-**Inside GPT-2, version 1** (6 minutes, music and captions, no voice yet)
+**Inside GPT-2, version 2** (6 minutes, music and captions, no voice yet)
 
-- [English](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v01-en.mp4)
-- [Polski](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v01-pl.mp4)
-- [Русский](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v01-ru.mp4)
+- [English](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v02-en.mp4)
+- [Polski](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v02-pl.mp4)
+- [Русский](https://justgaberil.github.io/inside-gpt/visualization/video/inside-gpt2-v02-ru.mp4)
 
-It is the same "I like dogs", from the keyboard to the next word, and the numbers on the screen come from a real run of the model. There was no video editor and no 3D program: the picture, the music and even the key clicks are made by Python code.
+It is the same "I like dogs", from the keyboard to the next word, and the numbers on the screen come from a real run of the model. There was no video editor and no 3D program: the picture and even the key clicks are made by Python code. The music is the one thing that is not ours (see below).
 
-And I'm sorry if the sound is not great yet. For me it is the hardest part so far, harder than matrix maths. But I promise to catch up :)
+New in version 2: livelier music. Sound is still the hardest part for me, harder than matrix maths, but I'm catching up :)
+
+Music by Kevin MacLeod ([incompetech.com](https://incompetech.com)): "Beauty Flow", "Killing Time" and "Super Power Cool Dude", licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The tracks are shortened, faded and mixed with the sounds of the film.
 
 ## Slides (work in progress)
 
@@ -145,7 +147,7 @@ A few hints:
 
 ## Licence
 
-The code in `src/` is ours and is under the [MIT licence](LICENSE). The texts, pictures and the film are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt), so you can share and adapt them as long as you credit `justgaberil` and link to this repository.
+The code in `src/` is ours and is under the [MIT licence](LICENSE). The texts, pictures and the film are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt), so you can share and adapt them as long as you credit `justgaberil` and link to this repository. The music in the film belongs to Kevin MacLeod, also under CC BY 4.0, so credit him too.
 
 ---
 
